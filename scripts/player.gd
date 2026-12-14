@@ -2,8 +2,8 @@ class_name Player
 extends CharacterBody3D
 
 var speed: float = 5.0
-const WALK_SPEED: float = 5
-const RUN_SPEED: float = 10
+const WALK_SPEED: float = 10
+const RUN_SPEED: float = 15
 const JUMP_VELOCITY: float = 4.5
 const SENSITIVITY: float = 0.003
 
@@ -28,5 +28,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90),deg_to_rad(90))
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	move_and_slide()

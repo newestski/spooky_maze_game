@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c5kt4joyrf2ba"]
+
+[ext_resource type="Material" uid="uid://bijr6lval1dbc" path="res://resources/dev_material.tres" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://ctd8gfbg3fdu7" path="res://scripts/player.gd" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://ckrmsrgcxw6q" path="res://scripts/player_states/player_state_walk.gd" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://cuc1w7330boaw" path="res://scripts/player_states/player_state_machine.gd" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://b6yo7hv7kybir" path="res://scripts/player_states/player_state_air.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://ce6l0vjm76rhr" path="res://scripts/player_states/playe_state_wall_run.gd" id="6_tefeu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
+
+[sub_resource type="Sky" id="Sky_sugp2"]
+sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+background_energy_multiplier = 0.95
+sky = SubResource("Sky_sugp2")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 16.0
+reflected_light_source = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0wfyh"]
+
+[node name="Main" type="Node3D" unique_id=1402811062]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=658047107]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1718505391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.06369, -3.9745507, 16.548737)
+size = Vector3(401.41547, 3.5355225, 364.62927)
+material = ExtResource("1_o5qli")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=198295639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.329876, 1.6392379, 9.278389)
+size = Vector3(50.413635, 10.326096, 1.7277069)
+material = ExtResource("1_o5qli")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1315071565]
+transform = Transform3D(1, 0, 0, 0, -0.32593113, -0.9453935, 0, 0.9453935, -0.32593113, -2.7823563, -1.8207159, -8.783321)
+size = Vector3(2.658844, 10.326096, 1.7277069)
+material = ExtResource("1_o5qli")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=15001245]
+transform = Transform3D(1, 0, 0, 0, -0.78753775, 0.61626637, 0, -0.61626637, -0.78753775, 7.7651634, -1.1405773, -6.167465)
+size = Vector3(2.658844, 10.326096, 1.7277069)
+material = ExtResource("1_o5qli")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=500338699]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214013297]
+transform = Transform3D(1, 0, 0, 0, -0.5029143, 0.86433625, 0, -0.86433625, -0.5029143, 0, 0, 0)
+light_energy = 2.454
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1898725619]
+script = ExtResource("2_0wfyh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1755829665]
+shape = SubResource("CapsuleShape3D_0wfyh")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=220802117]
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1307611359]
+
+[node name="PlayerStateMachine" type="Node3D" parent="Player" unique_id=1841092534]
+script = ExtResource("3_tbgi4")
+
+[node name="PlayerStateAir" type="Node3D" parent="Player/PlayerStateMachine" unique_id=1351139847]
+transform = Transform3D(0.99999404, -0.0012829842, -0.0032053168, 0.0013094761, 0.9999649, 0.00827782, 0.0031945857, -0.0082819685, 0.9999606, 0, 0, 0)
+script = ExtResource("4_jyhfs")
+metadata/_custom_type_script = "uid://b6yo7hv7kybir"
+
+[node name="PlayerStateWalk" type="Node3D" parent="Player/PlayerStateMachine" unique_id=1377710389]
+script = ExtResource("3_sugp2")
+metadata/_custom_type_script = "uid://ckrmsrgcxw6q"
+
+[node name="PlayerStateWallRun" type="Node3D" parent="Player/PlayerStateMachine" unique_id=1770892394]
+script = ExtResource("6_tefeu")
+metadata/_custom_type_script = "uid://ce6l0vjm76rhr"
