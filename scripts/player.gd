@@ -2,9 +2,6 @@ class_name Player
 extends CharacterBody3D
 
 var speed: float = 5.0
-const WALK_SPEED: float = 10
-const RUN_SPEED: float = 15
-const JUMP_VELOCITY: float = 4.5
 const SENSITIVITY: float = 0.003
 
 #head bob

@@ -14,7 +14,6 @@ var wall_up: Vector3
 var wall_forward: Vector3
 
 func on_enter_state():
-	print("WALLRUN")
 	update_normal()
 	
 
@@ -35,7 +34,6 @@ func on_physics_proccess(delta):
 	if Input.is_action_just_pressed("jump"):
 		player.velocity += (wall_normal * JUMP_STRENGTH).rotated(wall_normal.cross(wall_up), deg_to_rad(JUMP_ANGLE))
 		player.velocity += player.velocity.normalized().project(wall_forward) * JUMP_FORWARD_BOOST
-		print(player.velocity)
 		state_machine.change_state(get_state("PlayerStateAir"))
 	
 	# checks if landed on floor
