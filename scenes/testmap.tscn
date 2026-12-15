@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://c5kt4joyrf2ba"]
+
+[ext_resource type="Material" uid="uid://bijr6lval1dbc" path="res://resources/dev_material.tres" id="1_yowm7"]
+[ext_resource type="PackedScene" uid="uid://c2evr5mhljqn1" path="res://scenes/player.tscn" id="2_5wgtu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
+
+[sub_resource type="Sky" id="Sky_sugp2"]
+sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+background_energy_multiplier = 0.95
+sky = SubResource("Sky_sugp2")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 16.0
+reflected_light_source = 2
+
+[node name="TestMap" type="Node3D" unique_id=1402811062]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=658047107]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1718505391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.06369, -3.9745507, 16.548737)
+size = Vector3(401.41547, 3.5355225, 364.62927)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=198295639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.329876, 1.6392379, 9.278389)
+size = Vector3(50.413635, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1715196593]
+transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, -13.329876, 1.6392379, 9.278389)
+size = Vector3(50.413635, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=246546146]
+transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, 22.740816, 1.6392379, 14.266632)
+size = Vector3(24.645172, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1985474540]
+transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, 22.740816, 1.6392379, 9.627668)
+size = Vector3(24.645172, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1695688982]
+transform = Transform3D(0.5778576, 0, -0.81613755, 0, 1, 0, 0.81613755, 0, 0.5778576, -19.082062, 1.6392379, 9.278389)
+size = Vector3(50.413635, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1315071565]
+transform = Transform3D(1, 0, 0, 0, -0.32593113, -0.9453935, 0, 0.9453935, -0.32593113, -2.7823563, -1.8207159, -8.783321)
+size = Vector3(2.658844, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=15001245]
+transform = Transform3D(1, 0, 0, 0, -0.78753775, 0.61626637, 0, -0.61626637, -0.78753775, 7.7651634, -1.1405773, -6.167465)
+size = Vector3(2.658844, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1192866985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.421688, -0.056640625, -11.161186)
+radius = 6.7734375
+height = 5.8867188
+sides = 64
+material = ExtResource("1_yowm7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=500338699]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214013297]
+transform = Transform3D(1, 0, 0, 0, -0.5029143, 0.86433625, 0, -0.86433625, -0.5029143, 0, 0, 0)
+light_energy = 2.454
+
+[node name="Player" parent="." unique_id=1185384329 instance=ExtResource("2_5wgtu")]

@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="SpookyMazeGame"
-run/main_scene="uid://c5kt4joyrf2ba"
+run/main_scene="uid://c30aqdd1mgdje"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+player=""
 
 [input]
 

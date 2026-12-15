@@ -26,7 +26,7 @@ func on_physics_proccess(delta):
 		else:
 			player.velocity = (player.velocity + input_vector * delta).normalized() * player.velocity.length()
 	
-	# checks for wall ru
+	# checks for wall run
 	if player.is_on_wall_only():
 		state_machine.change_state(get_state("PlayerStateWallRun"))
 	
