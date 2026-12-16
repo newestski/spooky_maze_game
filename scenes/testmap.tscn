@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c5kt4joyrf2ba"]
 
 [ext_resource type="Material" uid="uid://bijr6lval1dbc" path="res://resources/dev_material.tres" id="1_yowm7"]
-[ext_resource type="PackedScene" uid="uid://c2evr5mhljqn1" path="res://scenes/player.tscn" id="2_5wgtu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 
@@ -16,6 +15,9 @@ ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 16.0
 reflected_light_source = 2
+fog_mode = 1
+fog_density = 1.0
+volumetric_fog_enabled = true
 
 [node name="TestMap" type="Node3D" unique_id=1402811062]
 
@@ -75,5 +77,3 @@ environment = SubResource("Environment_0wfyh")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214013297]
 transform = Transform3D(1, 0, 0, 0, -0.5029143, 0.86433625, 0, -0.86433625, -0.5029143, 0, 0, 0)
 light_energy = 2.454
-
-[node name="Player" parent="." unique_id=1185384329 instance=ExtResource("2_5wgtu")]

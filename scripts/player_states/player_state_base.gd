@@ -30,7 +30,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if is_active:
+	if is_active and player.is_multiplayer_authority():
 		on_physics_proccess(delta)
 
 

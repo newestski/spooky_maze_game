@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6me4esygvfao"]
 
-[ext_resource type="Script" uid="uid://btmbx2td8n7ha" path="res://scenes/heads_up_display.gd" id="1_jcvpm"]
+[ext_resource type="Script" uid="uid://btmbx2td8n7ha" path="res://scripts/heads_up_display.gd" id="1_jcvpm"]
 
 [node name="HeadsUpDisplay" type="Control" unique_id=523193742]
 layout_mode = 3

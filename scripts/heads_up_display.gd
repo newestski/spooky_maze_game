@@ -11,4 +11,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	speed_label.text = "Speed: "+str(round(player.velocity.length()*100)/100)
+	if player:
+		speed_label.text = "Speed: "+str(round(player.velocity.length()*10)/10)

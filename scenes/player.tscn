@@ -8,13 +8,28 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0wfyh"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qlg0r"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Head:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head/Camera3D:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qlg0r"]
+
 [node name="Player" type="CharacterBody3D" unique_id=1185384329 groups=["player"]]
+collision_layer = 2
 script = ExtResource("1_qlg0r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1984552633]
 shape = SubResource("CapsuleShape3D_0wfyh")
 
 [node name="Head" type="Node3D" parent="." unique_id=1451959181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51922446, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=2105166186]
 
@@ -39,3 +54,9 @@ metadata/_custom_type_script = "uid://ce6l0vjm76rhr"
 [node name="RayCast3D" type="RayCast3D" parent="PlayerStateMachine/PlayerStateWallRun" unique_id=997419246]
 
 [node name="RayCast3D2" type="RayCast3D" parent="PlayerStateMachine/PlayerStateWallRun" unique_id=953449056]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1795184853]
+replication_config = SubResource("SceneReplicationConfig_qlg0r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=24250820]
+mesh = SubResource("CapsuleMesh_qlg0r")

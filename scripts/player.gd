@@ -13,11 +13,18 @@ var bob_t: float = 0
 @onready var camera: Camera3D = $Head/Camera3D
 
 
+func _enter_tree():
+	set_multiplayer_authority(str(name).to_int())
+
+
 func _ready() -> void:
+	if !is_multiplayer_authority(): return
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	camera.current = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if !is_multiplayer_authority(): return
 	# camera movement
 	if event is InputEventMouseMotion:
 		head.rotate_y(-event.relative.x * SENSITIVITY)
