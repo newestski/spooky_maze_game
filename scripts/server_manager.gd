@@ -16,6 +16,8 @@ func _process(_delta: float) -> void:
 
 
 func create_server():
+	upnp_setup()
+	
 	enet_peer.create_server(PORT)
 	
 	multiplayer.multiplayer_peer = enet_peer
@@ -24,7 +26,7 @@ func create_server():
 	
 	add_player(multiplayer.get_unique_id())
 	
-	upnp_setup()
+
 
 
 func join_server(address: String):
@@ -60,4 +62,5 @@ func upnp_setup():
 		"UPNP Port Mapping Failed! Error %s" % map_result)
 	
 	print("Success! Join Address: %s" % upnp.query_external_address())
+	enet_peer.set_bind_ip(upnp.query_external_address())
 	return upnp.query_external_address()
