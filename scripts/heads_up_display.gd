@@ -10,6 +10,6 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player:
 		speed_label.text = "Speed: "+str(round(player.velocity.length()*10)/10)

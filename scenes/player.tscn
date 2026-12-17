@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c2evr5mhljqn1"]
 
 [ext_resource type="Script" uid="uid://ctd8gfbg3fdu7" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Script" uid="uid://cksvc6ucra7m0" path="res://scripts/head.gd" id="2_fjrip"]
 [ext_resource type="Script" uid="uid://cuc1w7330boaw" path="res://scripts/player_states/player_state_machine.gd" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://b6yo7hv7kybir" path="res://scripts/player_states/player_state_air.gd" id="3_fjrip"]
 [ext_resource type="Script" uid="uid://ckrmsrgcxw6q" path="res://scripts/player_states/player_state_walk.gd" id="4_smehm"]
@@ -30,8 +31,13 @@ shape = SubResource("CapsuleShape3D_0wfyh")
 
 [node name="Head" type="Node3D" parent="." unique_id=1451959181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51922446, 0)
+script = ExtResource("2_fjrip")
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=2105166186]
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=222339174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2008071, 0)
+target_position = Vector3(1, 0, 0)
 
 [node name="PlayerStateMachine" type="Node3D" parent="." unique_id=176353251 node_paths=PackedStringArray("player", "active_state")]
 script = ExtResource("2_tuyoq")

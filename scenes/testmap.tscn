@@ -25,33 +25,33 @@ volumetric_fog_enabled = true
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1718505391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.06369, -3.9745507, 16.548737)
-size = Vector3(401.41547, 3.5355225, 364.62927)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.06369, -19.901796, 16.548737)
+size = Vector3(401.415, 35.854492, 364.629)
 material = ExtResource("1_yowm7")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=198295639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.329876, 1.6392379, 9.278389)
-size = Vector3(50.413635, 10.326096, 1.7277069)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2103539, 1.6392379, 17.567654)
+size = Vector3(28.174591, 10.326096, 18.306236)
 material = ExtResource("1_yowm7")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1715196593]
-transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, -13.329876, 1.6392379, 9.278389)
-size = Vector3(50.413635, 10.326096, 1.7277069)
+transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, -20.388298, 1.6392379, 12.956301)
+size = Vector3(15.412491, 10.326096, 14.222374)
 material = ExtResource("1_yowm7")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=246546146]
-transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, 22.740816, 1.6392379, 14.266632)
-size = Vector3(24.645172, 10.326096, 1.7277069)
+transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, 20.398184, 1.6392379, 19.481415)
+size = Vector3(24.645172, 10.326096, 25.963888)
 material = ExtResource("1_yowm7")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1985474540]
-transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, 22.740816, 1.6392379, 9.627668)
-size = Vector3(24.645172, 10.326096, 1.7277069)
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D" unique_id=396418875]
+transform = Transform3D(0.9121845, 0, -0.40977976, 0, 1, 0, 0.40977976, 0, 0.9121845, 23.6043, -0.03965807, 9.2029295)
+size = Vector3(17.267801, 6.9683037, 14.001486)
 material = ExtResource("1_yowm7")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1695688982]
-transform = Transform3D(0.5778576, 0, -0.81613755, 0, 1, 0, 0.81613755, 0, 0.5778576, -19.082062, 1.6392379, 9.278389)
-size = Vector3(50.413635, 10.326096, 1.7277069)
+transform = Transform3D(0.5778576, 0, -0.81613755, 0, 1, 0, 0.81613755, 0, 0.5778576, -27.17638, 1.6392379, -2.1536264)
+size = Vector3(22.398712, 10.326096, 1.7277069)
 material = ExtResource("1_yowm7")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1315071565]
@@ -59,8 +59,19 @@ transform = Transform3D(1, 0, 0, 0, -0.32593113, -0.9453935, 0, 0.9453935, -0.32
 size = Vector3(2.658844, 10.326096, 1.7277069)
 material = ExtResource("1_yowm7")
 
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2018270032]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 20.649021, 2.62141, 9.870196)
+operation = 2
+size = Vector3(3, 9.19165, 32.642334)
+material = ExtResource("1_yowm7")
+
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=15001245]
-transform = Transform3D(1, 0, 0, 0, -0.78753775, 0.61626637, 0, -0.61626637, -0.78753775, 7.7651634, -1.1405773, -6.167465)
+transform = Transform3D(1, 0, 0, 0, -0.81392294, -0.580973, 0, 0.580973, -0.81392294, 1.7214088, -1.1405773, -6.167465)
+size = Vector3(2.658844, 10.326096, 1.7277069)
+material = ExtResource("1_yowm7")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D" unique_id=482167528]
+transform = Transform3D(1, 0, 0, 0, -0.78753775, 0.61626637, 0, -0.61626637, -0.78753775, 6.450371, -1.1405773, -3.3228884)
 size = Vector3(2.658844, 10.326096, 1.7277069)
 material = ExtResource("1_yowm7")
 
@@ -71,9 +82,16 @@ height = 5.8867188
 sides = 64
 material = ExtResource("1_yowm7")
 
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D" unique_id=607529713]
+transform = Transform3D(0.63977855, -0.71279764, -0.2874071, 0.13951124, 0.4754517, -0.8686094, 0.75579095, 0.5156212, 0.4036272, 28.210056, -2.9002256, -5.316283)
+operation = 2
+size = Vector3(9.921219, 54.412334, 4.4588013)
+material = ExtResource("1_yowm7")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=500338699]
 environment = SubResource("Environment_0wfyh")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214013297]
-transform = Transform3D(1, 0, 0, 0, -0.5029143, 0.86433625, 0, -0.86433625, -0.5029143, 0, 0, 0)
-light_energy = 2.454
+transform = Transform3D(0.8357307, -0.47464123, -0.27617013, 0, -0.5029143, 0.86433625, -0.54913956, -0.7223523, -0.4203009, 0, 0, 0)
+light_energy = 1.674
+shadow_enabled = true

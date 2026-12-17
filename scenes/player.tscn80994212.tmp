@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c2evr5mhljqn1"]
+
+[ext_resource type="Script" uid="uid://ctd8gfbg3fdu7" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Script" uid="uid://cksvc6ucra7m0" path="res://scenes/head.gd" id="2_fjrip"]
+[ext_resource type="Script" uid="uid://cuc1w7330boaw" path="res://scripts/player_states/player_state_machine.gd" id="2_tuyoq"]
+[ext_resource type="Script" uid="uid://b6yo7hv7kybir" path="res://scripts/player_states/player_state_air.gd" id="3_fjrip"]
+[ext_resource type="Script" uid="uid://ckrmsrgcxw6q" path="res://scripts/player_states/player_state_walk.gd" id="4_smehm"]
+[ext_resource type="Script" uid="uid://ce6l0vjm76rhr" path="res://scripts/player_states/playe_state_wall_run.gd" id="5_ur7pv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0wfyh"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qlg0r"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Head:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head/Camera3D:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qlg0r"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1185384329 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_qlg0r")
+walk_speed = null
+run_speed = null
+ground_accel = null
+air_accel = null
+fov_speed_change = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1984552633]
+shape = SubResource("CapsuleShape3D_0wfyh")
+
+[node name="Head" type="Node3D" parent="." unique_id=1451959181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51922446, 0)
+script = ExtResource("2_fjrip")
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=2105166186]
+
+[node name="PlayerStateMachine" type="Node3D" parent="." unique_id=176353251 node_paths=PackedStringArray("player", "active_state")]
+script = ExtResource("2_tuyoq")
+player = NodePath("..")
+active_state = NodePath("PlayerStateAir")
+
+[node name="PlayerStateAir" type="Node3D" parent="PlayerStateMachine" unique_id=1571829743]
+transform = Transform3D(0.99999404, -0.0012829842, -0.0032053168, 0.0013094761, 0.9999649, 0.00827782, 0.0031945857, -0.0082819685, 0.9999606, 0, 0, 0)
+script = ExtResource("3_fjrip")
+metadata/_custom_type_script = "uid://b6yo7hv7kybir"
+
+[node name="PlayerStateWalk" type="Node3D" parent="PlayerStateMachine" unique_id=851553048]
+script = ExtResource("4_smehm")
+metadata/_custom_type_script = "uid://ckrmsrgcxw6q"
+
+[node name="PlayerStateWallRun" type="Node3D" parent="PlayerStateMachine" unique_id=491000709]
+script = ExtResource("5_ur7pv")
+metadata/_custom_type_script = "uid://ce6l0vjm76rhr"
+
+[node name="RayCast3D" type="RayCast3D" parent="PlayerStateMachine/PlayerStateWallRun" unique_id=997419246]
+
+[node name="RayCast3D2" type="RayCast3D" parent="PlayerStateMachine/PlayerStateWallRun" unique_id=953449056]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1795184853]
+replication_config = SubResource("SceneReplicationConfig_qlg0r")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=24250820]
+mesh = SubResource("CapsuleMesh_qlg0r")

@@ -5,7 +5,7 @@ extends Node3D
 @export var active_state: PlayerStateBase
 var state_list: Array[PlayerStateBase]
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	pass
 	# print(active_state.name)
 

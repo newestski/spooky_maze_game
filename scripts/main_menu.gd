@@ -17,5 +17,5 @@ func _host_button_pressed():
 
 
 func _join_button_pressed():
-	ServerManager.join_server()
+	ServerManager.join_server(address_line.text)
 	visible = false
