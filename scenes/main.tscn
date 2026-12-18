@@ -58,6 +58,6 @@ layout_mode = 2
 placeholder_text = "Server ID"
 alignment = 1
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1728618007]
-_spawnable_scenes = PackedStringArray("uid://c2evr5mhljqn1")
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1728618007 groups=["multiplayer_spawner"]]
+_spawnable_scenes = PackedStringArray("uid://c2evr5mhljqn1", "uid://cwfc7uakclh3u")
 spawn_path = NodePath("../TestMap")

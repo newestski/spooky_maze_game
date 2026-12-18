@@ -1,15 +1,31 @@
 class_name HeadsUpDisplay
 extends Control
 
-var player: Player
+var local_player: Player
+var multiplayer_spawner: MultiplayerSpawner
 
 @onready var speed_label: Label = $SpeedLabel
+@onready var progress_bar: ProgressBar = $ProgressBar
+@onready var server_address_label: Label = $ServerAddressLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	player = get_tree().get_first_node_in_group("player")
+	ServerManager.self_connected.connect(set_local_player)
+
+
+func set_local_player():
+	var players = get_tree().get_nodes_in_group("player")
+	for any_player in players:
+		if any_player.name == str(multiplayer.get_unique_id()):
+			local_player = any_player
+	server_address_label.text = ServerManager.server_address
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if player:
-		speed_label.text = "Speed: "+str(round(player.velocity.length()*10)/10)
+func _physics_process(_delta: float) -> void:
+	if local_player:
+		speed_label.text = "Speed: "+str(round(local_player.velocity.length()*10)/10)
+		progress_bar.value = local_player.health
+		visible = true
+	else:
+		visible = false

@@ -21,6 +21,7 @@ func on_physics_proccess(delta):
 	
 	# checks for wall run
 	if player.is_on_wall_only() and player.velocity.slide(player.get_wall_normal()).slide(Vector3.UP).length() >= player.min_wall_run_speed_start:
+		player.sound_manager.wall_run_sound.play()
 		state_machine.change_state(get_state("PlayerStateWallRun"))
 	
 	# check for touching floor

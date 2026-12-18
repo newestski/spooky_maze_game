@@ -16,6 +16,9 @@ func on_exit_state():
 func on_physics_proccess(delta):
 	update_normal()
 	
+	#sounds
+	player.sound_manager.animate_foot_step_sfx(delta * player.velocity.length())
+	
 	# passive movement
 	player.velocity = player.velocity.slide(wall_normal)
 	player.velocity *= player.wall_friction
@@ -31,12 +34,13 @@ func on_physics_proccess(delta):
 		player.velocity += (wall_normal * player.wall_jump_strength).rotated(wall_normal.cross(wall_up), deg_to_rad(player.wall_jump_angle))
 		player.velocity += player.velocity.normalized().project(wall_forward) * player.wall_jump_forward_boost
 		state_machine.change_state(get_state("PlayerStateAir"))
+		player.sound_manager.jump_sfx()
 	
 	# checks if landed on floor
 	if player.is_on_floor():
 		state_machine.change_state(get_state("PlayerStateWalk"))
 	
-	
+	# checks if too slow
 	if player.velocity.slide(Vector3.UP).length() < player.min_wall_run_speed_end:
 		state_machine.change_state(get_state("PlayerStateAir"))
 
@@ -63,7 +67,5 @@ func update_normal():
 	
 	#do head lean animation
 	player.head.lean_in_direction(wall_normal.cross(wall_up), 30)
-		
-		
-		
-		
+	
+	

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cwfc7uakclh3u"]
+
+[ext_resource type="Script" uid="uid://b4itevlgiw8gl" path="res://scripts/drone.gd" id="1_dil0n"]
+[ext_resource type="AudioStream" uid="uid://bupj8c26qhup6" path="res://assets/screaming.wav" id="2_knnud"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wymg3"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dil0n"]
+material = SubResource("StandardMaterial3D_wymg3")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dil0n"]
+radius = 0.217678
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_dil0n"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Drone" type="CharacterBody3D" unique_id=351037897]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_dil0n")
+health = 20.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2129726113]
+mesh = SubResource("SphereMesh_dil0n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=565813353]
+shape = SubResource("SphereShape3D_dil0n")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=14032839]
+light_color = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
+light_energy = 10.0
+shadow_enabled = true
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=493723592]
+replication_config = SubResource("SceneReplicationConfig_dil0n")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=2054207536]
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1961331749]
+shape = SubResource("SphereShape3D_dil0n")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=505243615]
+stream = ExtResource("2_knnud")
+autoplay = true
+doppler_tracking = 2

@@ -4,6 +4,7 @@ extends Node3D
 #manages all of the looking that player does + head bob and lean
 
 @onready var camera: Camera3D = $Camera3D
+@onready var look_cast: RayCast3D = $Camera3D/LookCast
 
 var target_look_dir: Vector2
 var lean_amount: float = 30
@@ -27,7 +28,6 @@ func _process(_delta: float) -> void:
 	camera.rotation.x = lerp(camera.rotation.x, target_look_dir.y, 0.8)
 	camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90),deg_to_rad(90))
 	look_vector = -Vector3(sin(rotation.y),0,cos(rotation.y)).normalized()
-	$"../RayCast3D".target_position = look_vector
 	#lean
 	rotation.z = lerp(rotation.z, deg_to_rad(lean_amount)*lean_dir.dot(look_vector), 0.1)
 	

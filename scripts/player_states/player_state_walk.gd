@@ -23,10 +23,13 @@ func on_physics_proccess(delta):
 	
 	#head bob
 	player.head.animate_head_bob(delta * player.velocity.length())
-
+	
+	#foot step sfx
+	player.sound_manager.animate_foot_step_sfx(delta * player.velocity.length())
 	
 	#do jump
 	if Input.is_action_just_pressed("jump"):
+		player.sound_manager.jump_sfx()
 		player.velocity += Vector3(0, player.jump_strength, 0)
 		state_machine.change_state(get_state("PlayerStateAir"))
 	

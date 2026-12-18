@@ -1,5 +1,5 @@
+extends Entity
 class_name Player
-extends CharacterBody3D
 
 const SENSITIVITY: float = 0.003
 
@@ -27,12 +27,14 @@ const SENSITIVITY: float = 0.003
 @export var min_wall_run_speed_start: float = 5 #how fast you must be going to enter a wall run
 @export var min_wall_run_speed_end: float = 3 #min speed to maintain a wall run
 
-@onready var head: PlayerHead = $Head
-@onready var camera: Camera3D = $Head/Camera3D
+@onready var head: PlayerHead = $PlayerHead
+@onready var camera: Camera3D = $PlayerHead/Camera3D
+@onready var hitbox: Area3D = $Hitbox
+@onready var sound_manager: PlayerSoundManager = $PlayerSoundManager
 
 
-func _enter_tree():
-	set_multiplayer_authority(str(name).to_int())
+func _enter_tree() -> void:
+	set_multiplayer_authority(name.to_int())
 
 
 func _ready() -> void:
@@ -46,8 +48,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	# camera movement
 	if event is InputEventMouseMotion:
 		head.look_in_direction(-event.relative.x * SENSITIVITY, -event.relative.y * SENSITIVITY)
+	
+	
+	if Input.is_action_just_pressed("shoot"):
+		sound_manager.shoot_sfx.rpc()
+		var hit = head.look_cast.get_collider()
+		if hit is Entity:
+			hit.damage.rpc_id(hit.get_multiplayer_authority(), 25)
+	
+	
+	if Input.is_action_just_pressed("debug_action"):
+		if head.look_cast.is_colliding():
+			ServerManager.spawn_drone.rpc(head.look_cast.get_collision_point())
+
+
+func on_death():
+	health = 100
+	position = Vector3.ZERO
 
 
 func _physics_process(_delta: float) -> void:
 	camera.fov = lerp(camera.fov, 75 + velocity.length()/run_speed * fov_speed_change, 0.1)
+	sound_manager.wind_sound.volume_linear = velocity.length()/750
 	move_and_slide()
