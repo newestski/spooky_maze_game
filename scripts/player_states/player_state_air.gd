@@ -14,7 +14,7 @@ func on_physics_proccess(delta):
 	var input_vector: Vector3 =  get_input_vector() * player.air_accel
 	if input_vector != Vector3.ZERO:
 		var potential_speed = (player.velocity + (input_vector*delta)).length()
-		if potential_speed <= max_speed:
+		if potential_speed <= max_speed or potential_speed <= player.velocity.length():
 			player.velocity += input_vector * delta
 		else:
 			player.velocity = (player.velocity + input_vector * delta).normalized() * player.velocity.length()

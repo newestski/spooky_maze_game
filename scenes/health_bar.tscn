@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bexnvn6aeeubk"]
+
+[ext_resource type="Script" uid="uid://cb84jq8xkahfw" path="res://scripts/health_bar.gd" id="1_1bvlm"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_1bvlm"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oprun"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8ls1"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="HealthBar" type="Sprite3D" unique_id=690676389]
+gi_mode = 0
+billboard = 1
+texture = SubResource("ViewportTexture_1bvlm")
+script = ExtResource("1_1bvlm")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=639741430]
+disable_3d = true
+size = Vector2i(100, 50)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport" unique_id=456871732]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport/VBoxContainer" unique_id=285753840]
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_oprun")
+theme_override_styles/fill = SubResource("StyleBoxFlat_a8ls1")
+
+[node name="NameLabel" type="Label" parent="SubViewport/VBoxContainer" unique_id=197331988]
+layout_mode = 2
+text = "Name"
+horizontal_alignment = 1

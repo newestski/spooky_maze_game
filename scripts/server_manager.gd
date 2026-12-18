@@ -21,7 +21,6 @@ func _ready() -> void:
 
 
 func create_server():
-	
 	enet_peer.create_server(PORT)
 	
 	multiplayer.multiplayer_peer = enet_peer
@@ -32,8 +31,6 @@ func create_server():
 	add_player(multiplayer.get_unique_id())
 	
 	self_connected.emit.call_deferred()
-	
-	upnp_setup()
 
 
 
@@ -52,7 +49,6 @@ func add_player(peer_id: int):
 	get_tree().get_first_node_in_group("world_root").add_child(player)
 	
 	player_connected.emit()
-	heads_up_display.set_local_player()
 
 
 func remove_player(peer_id: int):

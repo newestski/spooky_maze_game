@@ -18,7 +18,8 @@ func set_local_player():
 	for any_player in players:
 		if any_player.name == str(multiplayer.get_unique_id()):
 			local_player = any_player
-	server_address_label.text = ServerManager.server_address
+	if multiplayer.get_unique_id() == 1:
+		server_address_label.text = "UPNP: " + str(ServerManager.server_address) + "\nIP: " + str(IP.get_local_addresses()[1])
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -27,5 +28,9 @@ func _physics_process(_delta: float) -> void:
 		speed_label.text = "Speed: "+str(round(local_player.velocity.length()*10)/10)
 		progress_bar.value = local_player.health
 		visible = true
+		if Input.is_action_pressed("debug_view"):
+			server_address_label.visible = true
+		else:
+			server_address_label.visible = false
 	else:
 		visible = false

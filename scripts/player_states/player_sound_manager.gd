@@ -17,10 +17,12 @@ func shoot_sfx():
 	shoot_sound.play()
 
 
+@rpc("call_local")
 func jump_sfx():
 	jump_sound.play(0)
 
 
+@rpc("call_local")
 func animate_foot_step_sfx(t):
 	step_t += t
 	if step_t >= STEPS_FREQ:
