@@ -31,7 +31,8 @@ func create_server():
 	add_player(multiplayer.get_unique_id())
 	
 	self_connected.emit.call_deferred()
-
+	
+	upnp_setup()
 
 
 func join_server(address: String):
