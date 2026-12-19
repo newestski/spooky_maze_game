@@ -34,11 +34,11 @@ func _physics_process(delta: float) -> void:
 		on_physics_proccess(delta)
 
 
-func on_enter_state():
+func on_enter_state(_last_state):
 	pass
 
 
-func on_exit_state():
+func on_exit_state(_next_state):
 	pass
 
 

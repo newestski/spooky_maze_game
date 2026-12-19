@@ -1,6 +1,13 @@
 class_name PlayerStateAir
 extends PlayerStateBase
 
+var wall_run_cooldown_timer: float = 0
+
+func on_enter_state(last_state):
+	if last_state is PlayerStateWallRun:
+		wall_run_cooldown_timer = player.wall_run_cooldown
+
+
 func on_physics_proccess(delta):
 	# gravity
 	player.velocity += player.get_gravity() * delta
@@ -20,7 +27,8 @@ func on_physics_proccess(delta):
 			player.velocity = (player.velocity + input_vector * delta).normalized() * player.velocity.length()
 	
 	# checks for wall run
-	if player.is_on_wall_only() and player.velocity.slide(player.get_wall_normal()).slide(Vector3.UP).length() >= player.min_wall_run_speed_start:
+	wall_run_cooldown_timer -= delta
+	if player.is_on_wall_only() and player.velocity.slide(player.get_wall_normal()).slide(Vector3.UP).length() >= player.min_wall_run_speed_start and wall_run_cooldown_timer <= 0:
 		player.sound_manager.wall_run_sound.play()
 		state_machine.change_state(get_state("PlayerStateWallRun"))
 	

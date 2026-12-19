@@ -55,7 +55,7 @@ text = "Join Server"
 
 [node name="AddressLine" type="LineEdit" parent="CanvasLayer/MainMenu/MarginContainer/VBoxContainer" unique_id=1588665978]
 layout_mode = 2
-placeholder_text = "Server ID"
+placeholder_text = "Server Code"
 alignment = 1
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1728618007 groups=["multiplayer_spawner"]]

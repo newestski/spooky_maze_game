@@ -28,7 +28,8 @@ const SENSITIVITY: float = 0.003
 
 @export var min_wall_run_speed_start: float = 5 #how fast you must be going to enter a wall run
 @export var min_wall_run_speed_end: float = 3 #min speed to maintain a wall run
-@export var wall_bump_strength: float = 0.5
+@export var wall_bump_strength: float = 2 # how hard you are pushed away when forced out of a wall run
+@export var wall_run_cooldown: float = 0.5 # time after end of wallrun befpre you can start a new one
 
 @onready var head: PlayerHead = $PlayerHead
 @onready var camera: Camera3D = $PlayerHead/Camera3D
@@ -39,7 +40,6 @@ const SENSITIVITY: float = 0.003
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
-
 
 
 func _ready() -> void:

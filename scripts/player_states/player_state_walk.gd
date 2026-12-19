@@ -4,6 +4,7 @@ extends PlayerStateBase
 var max_speed: float = 0
 
 
+
 func on_physics_proccess(delta):
 	
 	#do movement

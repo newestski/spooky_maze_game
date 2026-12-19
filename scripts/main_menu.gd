@@ -12,10 +12,10 @@ func _ready() -> void:
 
 
 func _host_button_pressed():
-	ServerManager.create_server()
+	ServerManager.host()
 	visible = false
 
 
 func _join_button_pressed():
-	ServerManager.join_server(address_line.text)
+	ServerManager.join(address_line.text)
 	visible = false

@@ -6,12 +6,13 @@ var wall_normal: Vector3
 var wall_up: Vector3
 var wall_forward: Vector3
 
-func on_enter_state():
+func on_enter_state(_previous_state):
 	update_normal()
 
 
-func on_exit_state():
+func on_exit_state(_next_state):
 	player.head.unlean()
+
 
 func on_physics_proccess(delta):
 	update_normal()

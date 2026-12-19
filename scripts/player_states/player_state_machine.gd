@@ -3,6 +3,7 @@ extends Node3D
 
 @export var player: Player
 @export var active_state: PlayerStateBase
+var last_state: PlayerStateBase
 var state_list: Array[PlayerStateBase]
 
 func _physics_process(_delta: float) -> void:
@@ -13,7 +14,7 @@ func _physics_process(_delta: float) -> void:
 func _ready() -> void:
 	generate_state_list()
 	active_state.is_active = true
-	active_state.on_enter_state()
+	active_state.on_enter_state(null)
 
 
 func generate_state_list():
@@ -25,9 +26,10 @@ func generate_state_list():
 
 func change_state(new_state: PlayerStateBase):
 	active_state.is_active = false
-	active_state.on_exit_state()
+	active_state.on_exit_state(new_state)
 	
+	last_state = active_state
 	active_state = new_state
 	
 	active_state.is_active = true
-	active_state.on_enter_state()
+	active_state.on_enter_state(last_state)

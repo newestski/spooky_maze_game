@@ -8,48 +8,71 @@ var heads_up_display: HeadsUpDisplay
 var multiplayer_spawner: MultiplayerSpawner
 var enet_peer = ENetMultiplayerPeer.new()
 var upnp: UPNP
-var server_address: String = ""
+var server_code: String = "Generating..."
+var connection_status: String
+var connection_error: String
 
-signal self_connected
-signal player_connected
+const AtyhaMultiplayer := preload("res://addons/atyha/atyha_multiplayer.gd")
+const APP_ID := "my-game-3f9a6c1e7t2d4a80"
+const Lister := preload("res://addons/atyha/lister.gd")
+
+var net := AtyhaMultiplayer.new()
+var lister := Lister.new()
+
+signal rooms_updated
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	heads_up_display = get_tree().get_first_node_in_group("heads_up_display")
 	multiplayer_spawner = get_tree().get_first_node_in_group("multiplayer_spawner")
+	
+	add_child(net)
+	net.room_opened.connect(func(code): 
+		server_code = code
+		print(code)
+		)     # host
+	net.join_failed.connect(func(error, reason): print(error, " ", reason))
+	
+	
+	# Room list code (unfinished)
+	lister.changed.connect(func(): show(lister.rooms()))   # [{code, name, players, max, password, pow, seen_ms}]
+	lister.open(APP_ID)
+	# every frame: lister.poll(); join a room with net.join_game(APP_ID, room.code)
 
 
-func create_server():
-	enet_peer.create_server(PORT)
-	
-	multiplayer.multiplayer_peer = enet_peer
-	multiplayer.peer_connected.connect(add_player)
-	multiplayer.peer_disconnected.connect(remove_player)
-	multiplayer.server_disconnected.connect(server_disconnected)
-	
-	add_player(multiplayer.get_unique_id())
-	
-	self_connected.emit.call_deferred()
-	
-	upnp_setup()
+func _process(_delta: float) -> void:
+	lister.poll()
 
 
-func join_server(address: String):
-	enet_peer.create_client(address, PORT)
-	multiplayer.multiplayer_peer = enet_peer
-	
-	await multiplayer_spawner.spawned
-	
-	self_connected.emit.call_deferred()
+func show(rooms):
+	rooms_updated.emit()
+	print(rooms)
 
 
+func host() -> void:
+	net.host_game(APP_ID, {"max_players": 4, "protocol": "1"})
+	
+	# tells host to instance player (multiplayer spawner only syncs if the host instances things)
+	add_player.rpc_id(1, multiplayer.get_unique_id())
+	heads_up_display.set_local_player.call_deferred(self)
+
+
+
+func join(code: String) -> void:
+	net.join_game(APP_ID, code, {"protocol": "1"})
+	server_code = code
+	await net.joined
+	
+	# tells host to instance player (multiplayer spawner only syncs if the host instances things)
+	add_player.rpc_id(1, multiplayer.get_unique_id())
+
+
+
+@rpc("any_peer", "call_local")
 func add_player(peer_id: int):
 	var player: Player = PLAYER.instantiate()
 	player.name = str(peer_id)
 	get_tree().get_first_node_in_group("world_root").add_child(player)
-	
-	player_connected.emit()
 
 
 func remove_player(peer_id: int):
@@ -72,26 +95,3 @@ func despawn(entity):
 	if not multiplayer.get_unique_id() == 1:
 		return
 	entity.queue_free()
-
-
-func server_disconnected():
-	upnp.delete_port_mapping(PORT)
-
-
-func upnp_setup():
-	upnp = UPNP.new()
-	
-	var discover_result = upnp.discover()
-	assert(discover_result == UPNP.UPNP_RESULT_SUCCESS, \
-		"UPNP Discover Failed! Error %s" % discover_result)
-	
-	assert(upnp.get_gateway() and upnp.get_gateway().is_valid_gateway(), \
-		"UPNP Invalid Gateway!")
-	
-	var map_result = upnp.add_port_mapping(PORT)
-	assert(map_result == UPNP.UPNP_RESULT_SUCCESS, \
-		"UPNP Port Mapping Failed! Error %s" % map_result)
-	
-	print("Success! Join Address: %s" % upnp.query_external_address())
-	
-	server_address = upnp.query_external_address()
