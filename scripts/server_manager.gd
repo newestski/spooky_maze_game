@@ -31,7 +31,9 @@ func _ready() -> void:
 		server_code = code
 		print(code)
 		)     # host
-	net.join_failed.connect(func(error, reason): print(error, " ", reason))
+	net.join_failed.connect(func(error, reason): 
+		print(error, " ", reason))
+	net.log_line.connect(func(text): print(text))
 	
 	
 	# Room list code (unfinished)

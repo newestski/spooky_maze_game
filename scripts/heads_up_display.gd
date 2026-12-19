@@ -30,9 +30,5 @@ func _physics_process(_delta: float) -> void:
 		progress_bar.value = local_player.health
 		visible = true
 		server_address_label.text = ServerManager.server_code
-		if Input.is_action_pressed("debug_view"):
-			server_address_label.visible = true
-		else:
-			server_address_label.visible = false
 	else:
 		visible = false
